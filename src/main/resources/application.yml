@@ -1,0 +1,16 @@
+server:
+  port: 8080
+
+idp:
+  entity-id: "http://127.0.0.1:8080/idp"
+  base-url: "http://127.0.0.1:8080"
+  keystore-path: "classpath:certs/idp.p12"
+  keystore-password: "changeit"
+  keystore-alias: "idp-signing"
+  # SP 元数据文件扫描路径（classpath 通配符，目录下无文件时自动跳过，不限制 SP）
+  sp-metadata-location: "classpath:metadata/sp/*.xml"
+  users:
+    - username: "yang"
+      password: "qwe123ASD~!@"
+      email: "admin@example.com"
+      display-name: "Administrator"
