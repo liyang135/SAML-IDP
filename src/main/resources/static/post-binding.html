@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <style>
+        body {
+            font-family: -apple-system, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: #f0f2f5;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+<form id="samlForm" method="POST">
+    <input type="hidden" name="SAMLResponse" id="samlResponse"/>
+    <input type="hidden" name="RelayState" id="relayState"/>
+    <noscript>
+        <button type="submit">continue</button>
+    </noscript>
+</form>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const acsUrl = params.get('acsUrl');
+    const samlResponse = params.get('samlResponse');
+    const relayState = params.get('relayState') || '';
+
+    const form = document.getElementById('samlForm');
+    form.action = acsUrl;
+    document.getElementById('samlResponse').value = samlResponse;
+    document.getElementById('relayState').value = relayState;
+    form.submit();
+</script>
+</body>
+</html>
